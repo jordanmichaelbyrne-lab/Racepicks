@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Racepicks</string>
-    <string name="title_activity_main">Racepicks</string>
-    <string name="package_name">app.racepicks.mobile</string>
-    <string name="custom_url_scheme">app.racepicks.mobile</string>
+    <string name="app_name">MX Gatepicks</string>
+    <string name="title_activity_main">MX Gatepicks</string>
+    <string name="package_name">com.mxgatepicks.app</string>
+    <string name="custom_url_scheme">com.mxgatepicks.app</string>
 </resources>
