@@ -27,8 +27,16 @@
   }
 }
 
+/* MX Gatepicks is a dark-themed site and every page sets its own black
+   background. The page root must be black too, otherwise the area
+   behind the notch/status bar (the body's safe-area padding) and the
+   overscroll bounce show white on phones set to Light Mode. */
+html {
+  background: #000000;
+}
+
 body {
-  background: var(--background);
+  background: #000000;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 
