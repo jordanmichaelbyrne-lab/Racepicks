@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { createClient } from "@/app/lib/supabase/client";
+import ReportBlockButtons from "@/app/components/ReportBlockButtons";
 
 type MemberRow = {
   user_id: string;
@@ -97,8 +98,22 @@ export default function GroupChatBoard({
       return;
     }
 
+    // Hide messages from anyone the current user has blocked.
+    const { data: blockRows } = await supabase
+      .from("user_blocks")
+      .select("blocked_id")
+      .eq("blocker_id", currentUserId);
+
+    const blockedIds = new Set(
+      (blockRows ?? []).map((row) => row.blocked_id as string)
+    );
+
+    const visibleMessages = (rawMessages ?? []).filter(
+      (message) => !blockedIds.has(message.user_id)
+    );
+
     const senderIds = Array.from(
-      new Set((rawMessages ?? []).map((message) => message.user_id))
+      new Set(visibleMessages.map((message) => message.user_id))
     );
 
     let senderProfilesById = new Map<
@@ -131,7 +146,7 @@ export default function GroupChatBoard({
       }
     }
 
-    const combinedMessages = (rawMessages ?? []).map((message) => ({
+    const combinedMessages = visibleMessages.map((message) => ({
       id: message.id,
       user_id: message.user_id,
       message: message.message,
@@ -460,6 +475,20 @@ export default function GroupChatBoard({
                         >
                           Delete
                         </button>
+                      )}
+
+                      {!isCurrentUser && (
+                        <div className="mt-1 flex flex-wrap items-center gap-4">
+                          <ReportBlockButtons
+                            currentUserId={currentUserId}
+                            contentType="group_message"
+                            contentId={chatMessage.id}
+                            authorId={chatMessage.user_id}
+                            authorName={displayName}
+                            contentSnapshot={chatMessage.message}
+                            onBlocked={loadMessages}
+                          />
+                        </div>
                       )}
                     </div>
                   </div>
