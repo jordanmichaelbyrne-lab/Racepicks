@@ -17,7 +17,7 @@ export default function TermsPage() {
           </h1>
 
           <p className="mt-4 text-sm text-zinc-500">
-            Last updated: 10/08/2026
+            Last updated: 05/12/2026
           </p>
 
           <div className="mt-10 space-y-8 rounded-3xl border border-zinc-800 bg-zinc-950 p-7 leading-7 text-zinc-300 sm:p-10">
@@ -127,7 +127,33 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                7. Intellectual property and third-party content
+                7. User content and community rules
+              </h2>
+              <p className="mt-3">
+                MX Gatepicks lets you post in the public Banter feed, comment
+                on posts, and message other players in private groups. You
+                are responsible for what you post. There is no tolerance for
+                content that is abusive, harassing, hateful, discriminatory,
+                sexually explicit, threatening, illegal, spam, or that
+                impersonates another person.
+              </p>
+              <p className="mt-3">
+                Every post, comment and group message from another player has
+                a <strong>Report</strong> button and a <strong>Block</strong>{" "}
+                button. Reports are reviewed, and we aim to act on them
+                promptly. We may remove any content, and suspend or delete
+                any account, that breaks these rules, without notice. By
+                posting, you give us permission to display and store your
+                content on the Service. You can delete your own posts,
+                comments and messages at any time. To report a problem that
+                the in-app tools do not cover, email{" "}
+                <strong>support@mxgatepicks.com</strong>.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-black text-white">
+                8. Intellectual property and third-party content
               </h2>
               <p className="mt-3">
                 MX Gatepicks is not affiliated with, endorsed by, or
@@ -144,7 +170,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                8. Limitation of liability
+                9. Limitation of liability
               </h2>
               <p className="mt-3">
                 To the maximum extent permitted by law, MX Gatepicks is
@@ -162,7 +188,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                9. Changes to these terms
+                10. Changes to these terms
               </h2>
               <p className="mt-3">
                 We may update these terms from time to time. Continued
@@ -175,7 +201,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                10. Privacy
+                11. Privacy
               </h2>
               <p className="mt-3">
                 Our collection and use of your personal information is
@@ -192,7 +218,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                11. Governing law
+                12. Governing law
               </h2>
               <p className="mt-3">
                 These terms are governed by the laws of{" "}
@@ -204,36 +230,29 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                12. MX Gatepicks Pro
+                13. MX Gatepicks Pro
               </h2>
               <p className="mt-3">
-                MX Gatepicks Pro is a planned future competition,
-                separate from the core MX Gatepicks Championship described
-                above. MX Gatepicks Pro is not currently operating, and
-                no fees, subscriptions, or prizes are currently being
-                collected or offered in connection with it.
+                MX Gatepicks Pro is a separate fantasy &ldquo;team
+                manager&rdquo; competition that runs alongside the core MX
+                Gatepicks Championship described above. MX Gatepicks Pro is
+                free to access and play for all players during the 2027
+                season. No fees or subscriptions are currently charged in
+                connection with it.
               </p>
               <p className="mt-3">
-                Where we invite you to register interest, respond to a
-                survey or poll, or provide your email address in
-                connection with MX Gatepicks Pro, doing so does not
-                create any competition entry, subscription,
-                entitlement, or obligation on either party. It is
-                solely an expression of interest.
-              </p>
-              <p className="mt-3">
-                If and when MX Gatepicks Pro launches, its own detailed
-                rules &mdash; including team composition, salary cap,
-                transfers, and scoring &mdash; will be published
-                separately, and participation in MX Gatepicks Pro at that
-                time will be subject to those published rules in
-                addition to these Terms.
+                MX Gatepicks Pro has its own rules, including team
+                composition, salary cap, transfers and scoring, which are
+                published in the app and apply in addition to these Terms. If
+                we introduce fees or subscriptions for MX Gatepicks Pro in
+                the future, we will tell players clearly before any charge
+                applies.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                13. Contact
+                14. Contact
               </h2>
               <p className="mt-3">
                 Questions about these terms can be sent to{" "}

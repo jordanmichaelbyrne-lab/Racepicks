@@ -17,7 +17,7 @@ export default function PrivacyPage() {
           </h1>
 
           <p className="mt-4 text-sm text-zinc-500">
-            Last updated: 10/08/2026
+            Last updated: 05/12/2026
           </p>
 
           <div className="mt-10 space-y-8 rounded-3xl border border-zinc-800 bg-zinc-950 p-7 leading-7 text-zinc-300 sm:p-10">
@@ -27,10 +27,11 @@ export default function PrivacyPage() {
               </h2>
               <p className="mt-3">
                 MX Gatepicks (&ldquo;we&rdquo;, &ldquo;us&rdquo;,
-                &ldquo;our&rdquo;) operates the MX Gatepicks website and,
-                in future, a companion mobile app, providing a
-                Supercross, Motocross, and SMX tipping competition to
-                players in Australia.
+                &ldquo;our&rdquo;) operates the MX Gatepicks website and
+                its companion iPhone and Android apps, providing a
+                Supercross, Motocross, and SMX tipping competition. The
+                apps display the same service as the website, so this
+                policy applies to both.
               </p>
             </section>
 
@@ -53,7 +54,24 @@ export default function PrivacyPage() {
                 <strong>Competition activity.</strong> We store the
                 picks you submit for each event, your competition
                 scores and standings, and which events you&apos;ve
-                participated in.
+                participated in. If you play MX Gatepicks Pro, we also
+                store your fantasy team, transfers and scores.
+              </p>
+              <p className="mt-3">
+                <strong>Content you post.</strong> We store the posts,
+                comments and private group messages you write in Banter,
+                the private groups you create or join, and group
+                invitations you send or receive. Your display name and
+                avatar are shown to other players next to your content.
+                Public Banter posts and comments are visible to other
+                signed-in players. Private group messages are visible to
+                members of that group.
+              </p>
+              <p className="mt-3">
+                <strong>Reports and blocks.</strong> If you report content
+                or block another player, we store the report (including
+                the reported content) and your block list so we can review
+                reports and hide blocked players from you.
               </p>
               <p className="mt-3">
                 <strong>Interest poll responses.</strong> If you
@@ -87,9 +105,11 @@ export default function PrivacyPage() {
                 competition-related emails, gauge interest in and
                 communicate about potential future features (such as
                 MX Gatepicks Pro), maintain the security and integrity of
-                the Service, and improve and troubleshoot the Service.
-                We do not sell your personal information to third
-                parties.
+                the Service, moderate user content and act on reports,
+                and improve and troubleshoot the Service. We do not
+                sell your personal information to third parties, and we
+                do not use it to track you across other companies&apos;
+                apps or websites.
               </p>
             </section>
 
@@ -131,6 +151,10 @@ export default function PrivacyPage() {
                   <strong>Vercel</strong> &mdash; website hosting and
                   infrastructure.
                 </li>
+                <li>
+                  <strong>Cloudflare</strong> &mdash; domain name and
+                  email routing for our support addresses.
+                </li>
               </ul>
             </section>
 
@@ -155,9 +179,24 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 You can access and update most of your profile
                 information directly through your account settings.
-                You can request deletion of your account and
-                associated personal data at any time via your account
-                settings, or by contacting us directly. Under the
+                You can delete your account at any time in the app or on
+                the website: sign in, open Workshop, choose Delete
+                Account and confirm. Deleting your account removes your
+                email and login, display name, name, avatar, favourite
+                rider and manufacturer, and Pro access. Your past picks,
+                scores, team entries and Banter posts may be kept so
+                competition standings stay accurate; they are shown as
+                &ldquo;Deleted User&rdquo; and are no longer linked to
+                you. You can ask us to remove a specific post by emailing{" "}
+                <strong>support@mxgatepicks.com</strong>. Full details are
+                at{" "}
+                <Link
+                  href="/delete-account"
+                  className="font-bold text-orange-500 hover:text-orange-400"
+                >
+                  mxgatepicks.com/delete-account
+                </Link>
+                . Under the
                 Australian Privacy Principles (Privacy Act 1988), you
                 have the right to request access to the personal
                 information we hold about you, and to request
