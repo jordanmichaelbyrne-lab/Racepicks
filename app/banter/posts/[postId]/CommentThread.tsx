@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/app/lib/supabase/client";
+import ReportBlockButtons from "@/app/components/ReportBlockButtons";
 
 type CommentProfile = {
   display_name: string | null;
@@ -88,7 +89,19 @@ export default function CommentThread({
       return;
     }
 
-    const comments = (rawComments ?? []) as RawComment[];
+    // Hide comments from anyone the current user has blocked.
+    const { data: blockRows } = await supabase
+      .from("user_blocks")
+      .select("blocked_id")
+      .eq("blocker_id", currentUserId);
+
+    const blockedIds = new Set(
+      (blockRows ?? []).map((row) => row.blocked_id as string)
+    );
+
+    const comments = ((rawComments ?? []) as RawComment[]).filter(
+      (comment) => !blockedIds.has(comment.user_id)
+    );
     setTotalCount(comments.length);
 
     const commentIds = comments.map((comment) => comment.id);
@@ -383,6 +396,17 @@ export default function CommentThread({
                   Delete
                 </button>
               )}
+
+              <ReportBlockButtons
+                currentUserId={currentUserId}
+                contentType="comment"
+                contentId={comment.id}
+                postId={postId}
+                authorId={comment.user_id}
+                authorName={displayName}
+                contentSnapshot={comment.content}
+                onBlocked={loadComments}
+              />
             </div>
 
             {isReplying && (

@@ -1,6 +1,7 @@
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
+import ReportBlockButtons from "@/app/components/ReportBlockButtons";
 import { createClient } from "@/app/lib/supabase/server";
 import CommentThread from "./CommentThread";
 
@@ -30,6 +31,18 @@ export default async function PostPage({ params }: PageProps) {
 
   if (postError || !post) {
     notFound();
+  }
+
+  // If the current user has blocked this post's author, send them back.
+  const { data: blockRow } = await supabase
+    .from("user_blocks")
+    .select("blocked_id")
+    .eq("blocker_id", user.id)
+    .eq("blocked_id", post.user_id)
+    .maybeSingle();
+
+  if (blockRow) {
+    redirect("/banter");
   }
 
   // The post's author is not necessarily the current user — read from
@@ -95,6 +108,18 @@ export default async function PostPage({ params }: PageProps) {
             <p className="mt-3 whitespace-pre-wrap break-words text-lg leading-7 text-zinc-100">
               {post.content}
             </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-5">
+              <ReportBlockButtons
+                currentUserId={user.id}
+                contentType="post"
+                contentId={post.id}
+                authorId={post.user_id}
+                authorName={displayName}
+                contentSnapshot={post.content}
+                redirectAfterBlock="/banter"
+              />
+            </div>
           </div>
 
           <CommentThread

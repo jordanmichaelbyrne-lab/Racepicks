@@ -42,6 +42,13 @@ export default async function BanterPage() {
             the gate.
           </p>
 
+          <p className="mt-3 max-w-2xl text-xs text-zinc-600">
+            There is no tolerance for abusive, hateful or offensive content.
+            Use Report or Block on any post or comment. Reports are reviewed
+            and offending content is removed, and repeat offenders lose
+            their accounts.
+          </p>
+
           <BanterTabs currentUserId={user.id} isAdmin={isAdmin} />
         </section>
       </div>

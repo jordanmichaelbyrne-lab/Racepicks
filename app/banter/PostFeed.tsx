@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "../lib/supabase/client";
+import ReportBlockButtons from "../components/ReportBlockButtons";
 
 type PostProfile = {
   display_name: string | null;
@@ -80,7 +81,19 @@ export default function PostFeed({
       return;
     }
 
-    const posts = (rawPosts ?? []) as RawPost[];
+    // Hide posts from anyone the current user has blocked.
+    const { data: blockRows } = await supabase
+      .from("user_blocks")
+      .select("blocked_id")
+      .eq("blocker_id", currentUserId);
+
+    const blockedIds = new Set(
+      (blockRows ?? []).map((row) => row.blocked_id as string)
+    );
+
+    const posts = ((rawPosts ?? []) as RawPost[]).filter(
+      (post) => !blockedIds.has(post.user_id)
+    );
     const postIds = posts.map((post) => post.id);
     const authorIds = Array.from(
       new Set(posts.map((post) => post.user_id))
@@ -419,6 +432,16 @@ export default function PostFeed({
                         Delete
                       </button>
                     )}
+
+                    <ReportBlockButtons
+                      currentUserId={currentUserId}
+                      contentType="post"
+                      contentId={post.id}
+                      authorId={post.user_id}
+                      authorName={displayName}
+                      contentSnapshot={post.content}
+                      onBlocked={loadPosts}
+                    />
                   </div>
                 </div>
               </div>
