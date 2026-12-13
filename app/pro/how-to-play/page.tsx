@@ -18,7 +18,7 @@ export default function ProHowToPlayPage() {
 
           <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-400">
             A deeper dive into the Team Manager concept — the season-long
-            fantasy competition planned alongside the normal MX Gatepicks
+            fantasy competition that runs alongside the normal MX Gatepicks
             game.
           </p>
 
@@ -27,9 +27,8 @@ export default function ProHowToPlayPage() {
               MX Gatepicks Pro is free to play in 2027.
             </p>
             <p className="mt-1 text-sm leading-6 text-zinc-300">
-              Some numbers below are still being finalized and are marked
-              as such — nothing marked as provisional is locked until the
-              season starts.
+              Scoring is locked for 2027. Final rider salaries are
+              confirmed once the 2027 rider field is set.
             </p>
           </div>
 
@@ -41,7 +40,7 @@ export default function ProHowToPlayPage() {
               <p className="mt-3">
                 MX Gatepicks Pro doesn&apos;t replace the normal MX Gatepicks
                 game — it adds a second, deeper championship alongside
-                it. You&apos;d still make your regular 1st / 2nd / 3rd /
+                it. You still make your regular 1st / 2nd / 3rd /
                 Wildcard picks every round exactly as you do now. Pro adds
                 a season-long fantasy team you build, manage, and carry
                 from Supercross through Pro Motocross and into the SMX
@@ -103,12 +102,10 @@ export default function ProHowToPlayPage() {
                 Salary Cap
               </h2>
               <p className="mt-3">
-                Every manager works within the same salary cap —
-                currently a <strong>provisional $31 million</strong>,
-                based on internal simulation work but not final until
-                it&apos;s run against the real 2027 rider field. Riders
-                start the season with a value based on recent form and
-                results, weighted toward the most recent season.
+                Every manager works within the same salary cap of{" "}
+                <strong>$31 million</strong>. Riders start the season
+                with a value based on recent form and results, weighted
+                toward the most recent season.
               </p>
               <p className="mt-3">
                 Rider values move throughout the season — every Monday
@@ -128,7 +125,7 @@ export default function ProHowToPlayPage() {
               <p className="mt-3">
                 Spotting an undervalued rider is rewarded, but not
                 unlimited — if a rider you own increases in value,
-                you&apos;d keep <strong>50% of that gain</strong> if you
+                you keep <strong>50% of that gain</strong> when you
                 sell them. If they drop in value, you absorb the full
                 loss. This keeps the focus on genuine team management
                 rather than pure salary trading.
@@ -166,17 +163,25 @@ export default function ProHowToPlayPage() {
                 is worth +30 on its own). Challenger riders earn an
                 additional performance bonus on top, scaled to reflect
                 that their expected finishing position is generally
-                further back than a Factory rider&apos;s — the exact
-                bonus tables are still being finalized.
+                further back than a Factory rider&apos;s. See the full{" "}
+                <Link
+                  href="/pro/scoring"
+                  className="font-bold text-orange-500 hover:text-orange-400"
+                >
+                  scoring breakdown
+                </Link>{" "}
+                for every table.
               </p>
               <p className="mt-3">
                 Supercross, Triple Crown races, and Pro Motocross each
                 have slightly different scoring treatment to keep formats
                 fairly balanced against each other — for example, Triple
                 Crown events score all three races individually rather
-                than just the overall, and MX judges Challenger
-                performance against a deeper field than SX does. If there
-                &apos;s an official classified result, it gets scored
+                than just the overall. Motocross has a bigger field
+                than Supercross, so its finishing points reward riders
+                further down the order, while the Challenger bonus
+                thresholds are the same in both. If there&apos;s
+                an official classified result, it gets scored
                 exactly as classified — no extra penalties layered on top
                 for a DNF, and no result means no score for that portion
                 of the event.
@@ -208,10 +213,12 @@ export default function ProHowToPlayPage() {
                 </div>
               </div>
               <p className="mt-4">
-                Championship pressure builds toward the final round, on
-                top of separate season-end championship bonuses for SX,
-                MX, and the SMX Playoffs (exact bonus values still being
-                finalized).
+                Championship pressure builds toward the final round. The
+                multiplier applies to finishing points and the Challenger
+                bonus only — holeshot, manufacturer and championship
+                bonuses are never multiplied. There are also separate
+                season-end championship bonuses for SX, MX and the SMX
+                Playoffs.
               </p>
             </section>
 
@@ -224,7 +231,8 @@ export default function ProHowToPlayPage() {
                 <strong>one manufacturer</strong> for the whole season —
                 a one-time preseason pick that doesn&apos;t use any of
                 your $31M rider budget. Only that manufacturer&apos;s
-                best-finishing rider counts each race, so it&apos;s a
+                best-finishing rider counts each round (based on the
+                official overall result), so it&apos;s a
                 small strategic side-game rather than a second team to
                 manage. Manufacturers are grouped into tiers (safer,
                 lower-reward brands vs. underdog, higher-reward brands),
@@ -247,26 +255,13 @@ export default function ProHowToPlayPage() {
 
             <section>
               <h2 className="text-2xl font-black text-white">
-                Still Being Finalized
+                Rider Salaries
               </h2>
               <p className="mt-3">
-                We&apos;d rather be upfront than pretend everything&apos;s
-                locked in. The following are still being worked out
-                before Pro launches:
+                Final 2027 rider salaries are confirmed once the real
+                2027 rider field is known. Everything else on this page is
+                locked for the season.
               </p>
-              <ul className="mt-3 list-disc space-y-2 pl-6">
-                <li>Exact finishing-position points tables (SX and MX)</li>
-                <li>Exact Challenger bonus tables</li>
-                <li>Exact championship bonus values</li>
-                <li>
-                  Final 2027 rider salaries — can&apos;t be locked until
-                  the real 2027 field is known
-                </li>
-                <li>
-                  The $31M salary cap itself — currently a provisional,
-                  simulation-backed number
-                </li>
-              </ul>
             </section>
           </div>
 
@@ -276,6 +271,12 @@ export default function ProHowToPlayPage() {
               className="rounded-full bg-orange-500 px-7 py-3 font-black text-black transition hover:bg-orange-400"
             >
               Enter MX Gatepicks Pro
+            </Link>
+            <Link
+              href="/pro/scoring"
+              className="text-sm font-black text-orange-500 transition hover:text-orange-400"
+            >
+              See the full scoring breakdown →
             </Link>
           </div>
         </section>

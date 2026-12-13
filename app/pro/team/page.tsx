@@ -177,6 +177,12 @@ export default async function ProTeamPage() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Link
+                href="/pro/scoring"
+                className="rounded-full border border-orange-500/60 bg-orange-500/10 px-5 py-2 text-sm font-black text-orange-400 transition hover:bg-orange-500 hover:text-black"
+              >
+                Scoring
+              </Link>
+              <Link
                 href="/pro/how-to-play"
                 className="rounded-full border border-neutral-700 px-5 py-2 text-sm font-black text-neutral-300 transition hover:border-orange-500 hover:text-orange-500"
               >
@@ -493,6 +499,12 @@ export default async function ProTeamPage() {
             5 riders, $31.0M cap, 2-3 Factory and 2-3 Challenger. Pick your
             manufacturer too — it&apos;s locked for the season once you save.
           </p>
+          <Link
+            href="/pro/scoring"
+            className="mt-3 inline-block rounded-full border border-orange-500/60 bg-orange-500/10 px-4 py-1.5 text-xs font-black text-orange-400 transition hover:bg-orange-500 hover:text-black"
+          >
+            How scoring works →
+          </Link>
         </header>
 
         {riders.length === 0 ? (

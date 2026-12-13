@@ -294,20 +294,13 @@ export default function TeamBuilder({
               <thead>
                 <tr>
                   <th className="pb-1 text-left font-bold text-neutral-500">Finish</th>
-                  <th className="pb-1 text-right font-bold text-orange-400">Single Event</th>
-                  <th className="pb-1 text-right font-bold text-neutral-500">Per Leg</th>
+                  <th className="pb-1 text-right font-bold text-orange-400">Bonus</th>
                 </tr>
               </thead>
               <tbody>
                 {(() => {
                   const overallRows = challengerBonusTable.filter((r) => r.resultType === "overall");
                   return overallRows.map((row) => {
-                    const motoRow = challengerBonusTable.find(
-                      (r) =>
-                        r.resultType === "moto" &&
-                        r.minPosition === row.minPosition &&
-                        r.maxPosition === row.maxPosition
-                    );
                     const label =
                       row.minPosition === row.maxPosition
                         ? `${row.minPosition}${row.minPosition === 1 ? "st" : row.minPosition === 2 ? "nd" : row.minPosition === 3 ? "rd" : "th"}`
@@ -317,9 +310,6 @@ export default function TeamBuilder({
                         <td className="py-0.5 text-neutral-400">{label}</td>
                         <td className="py-0.5 text-right font-bold text-orange-400">
                           +{row.bonusPoints}
-                        </td>
-                        <td className="py-0.5 text-right font-bold text-neutral-400">
-                          +{motoRow?.bonusPoints ?? 0}
                         </td>
                       </tr>
                     );
@@ -333,11 +323,10 @@ export default function TeamBuilder({
             finishing top 3 scores a real bonus a Factory rider doesn't get.
           </p>
           <p className="mt-2 text-[11px] text-neutral-500">
-            <span className="font-bold text-neutral-400">Single Event</span> applies to a
-            normal one-race round like Supercross. For multi-part rounds (Pro Motocross,
-            Triple Crown), <span className="font-bold text-neutral-400">Per Leg</span>{" "}
-            applies to each individual moto/race, on top of the Single Event bonus
-            applied once to the combined overall result.
+            In rounds with more than one race (Pro Motocross, Triple Crown, SMX),
+            the bonus is split across the races using the same weights as finishing
+            points — so the most a Challenger can earn from this bonus is{" "}
+            <span className="font-bold text-neutral-400">+24 in any round</span>.
           </p>
         </div>
       </div>
