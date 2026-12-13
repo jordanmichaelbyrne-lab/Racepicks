@@ -32,6 +32,16 @@ async function requireAdmin() {
   return { supabase, userId: user.id, userEmail: user.email ?? null };
 }
 
+// 2027+ scoring rules ("v2"). Earlier seasons keep the original
+// calculation, so re-running an old event can never change its
+// historical scores. The v2 rules are:
+//  1. Challenger bonus uses the Overall bonus table for every race slot
+//     and is weighted by that slot, like base points (max 24 per round).
+//  2. SMX Playoff rounds use the Motocross finishing-points table.
+//  3. The playoff multiplier applies to finishing points + Challenger
+//     bonus only. The holeshot bonus is added after, never multiplied.
+const SCORING_V2_FROM_SEASON = 2027;
+
 type FinishPointsRow = { finishing_position: number; points: number };
 type ChallengerBonusRow = {
   result_type: string;
@@ -101,6 +111,7 @@ export async function calculateProRoundScores(
   }
 
   const eventType = eventConfig.event_type;
+  const isV2 = season >= SCORING_V2_FROM_SEASON;
 
   const { data: rulesData, error: rulesError } = await supabase
     .from("pro_event_scoring_rules")
@@ -117,7 +128,8 @@ export async function calculateProRoundScores(
 
   const rules = rulesData as EventRulesRow;
 
-  const discipline = eventType === "mx" ? "mx" : "sx";
+  const discipline =
+    eventType === "mx" || (isV2 && eventType.startsWith("smx")) ? "mx" : "sx";
 
   const { data: finishPointsData, error: finishPointsError } = await supabase
     .from("pro_finish_points")
@@ -230,12 +242,19 @@ export async function calculateProRoundScores(
         basePoints += finishPts * weight;
 
         if (isChallenger) {
-          const bonusType = result.result_slot === "overall" ? "overall" : "moto";
-          challengerBonus += findChallengerBonus(
-            challengerBonusRows,
-            bonusType,
-            position
-          );
+          if (isV2) {
+            challengerBonus +=
+              findChallengerBonus(challengerBonusRows, "overall", position) *
+              weight;
+          } else {
+            const bonusType =
+              result.result_slot === "overall" ? "overall" : "moto";
+            challengerBonus += findChallengerBonus(
+              challengerBonusRows,
+              bonusType,
+              position
+            );
+          }
         }
       }
 
@@ -244,15 +263,21 @@ export async function calculateProRoundScores(
       }
     }
 
-    const preMultiplierTotal = basePoints + challengerBonus + holeshotBonus;
-    const totalPoints = Math.round(preMultiplierTotal * rules.playoff_multiplier);
+    // v2 (2027+): only finishing points + Challenger bonus are multiplied;
+    // the holeshot bonus is added afterwards at its fixed value.
+    const preMultiplierTotal = isV2
+      ? basePoints + challengerBonus
+      : basePoints + challengerBonus + holeshotBonus;
+    const totalPoints = isV2
+      ? Math.round(preMultiplierTotal * rules.playoff_multiplier) + holeshotBonus
+      : Math.round(preMultiplierTotal * rules.playoff_multiplier);
 
     scoreRows.push({
       event_id: eventId,
       rider_id: riderId,
       season,
       base_points: Math.round(basePoints * 100) / 100,
-      challenger_bonus: challengerBonus,
+      challenger_bonus: Math.round(challengerBonus * 100) / 100,
       holeshot_bonus: holeshotBonus,
       pre_multiplier_total: Math.round(preMultiplierTotal * 100) / 100,
       playoff_multiplier: rules.playoff_multiplier,
