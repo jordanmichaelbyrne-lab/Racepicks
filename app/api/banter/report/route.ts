@@ -69,7 +69,7 @@ export async function POST(request: Request) {
           : "(private group message: find it in the admin tools / Supabase)";
 
       await resend.emails.send({
-        from: "MX Gatepicks <notifications@racepicks.app>",
+       from: "MX Gatepicks <notifications@mxgatepicks.com>",
         to: "support@mxgatepicks.com",
         subject: `Banter report: ${contentType} (${reason})`,
         text: [
