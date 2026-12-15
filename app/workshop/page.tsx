@@ -214,7 +214,7 @@ export default async function WorkshopPage() {
 
               <div className="mt-7 rounded-2xl border border-orange-500/30 bg-orange-500/10 p-6">
                 <p className="text-xs font-black uppercase tracking-[0.25em] text-orange-400">
-                  Coming 2027
+                  Now Live · Free in 2027
                 </p>
 
                 <p className="mt-3 text-3xl font-black">
@@ -232,7 +232,7 @@ export default async function WorkshopPage() {
                 href="/pro"
                 className="mt-6 block w-full rounded-full bg-orange-500 px-6 py-3 text-center font-black text-black transition hover:bg-orange-400"
               >
-                Explore MX Gatepicks Pro
+                Build Your Pro Team
               </Link>
             </section>
 
