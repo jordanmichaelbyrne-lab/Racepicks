@@ -4,6 +4,7 @@ import "./globals.css";
 
 import MobileBottomNav from "./components/MobileBottomNav";
 import CapacitorStatusBar from "./components/CapacitorStatusBar";
+import PullToRefresh from "./components/PullToRefresh";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,6 +67,8 @@ export default function RootLayout({
             only does anything inside the Capacitor app, no effect on
             the regular website. */}
         <CapacitorStatusBar />
+
+        <PullToRefresh />
 
         {children}
 
