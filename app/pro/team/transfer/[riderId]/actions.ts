@@ -75,7 +75,7 @@ export async function executeTransfer(
   // price (profit-sharing rule) and for detecting free-transfer eligibility.
   const { data: outgoingSeasonRow, error: outgoingSeasonError } = await supabase
     .from("pro_rider_seasons")
-    .select("current_salary, injury_status, injury_transfer_eligible, smx_active, riders(full_name)")
+    .select("current_salary, injury_status, injury_transfer_eligible, smx_active")
     .eq("rider_id", outRiderId)
     .eq("season", season)
     .maybeSingle();
@@ -84,9 +84,7 @@ export async function executeTransfer(
     return { success: false, error: "Couldn't load the outgoing rider's season data." };
   }
 
-  const outgoingRiderInfo = Array.isArray(outgoingSeasonRow.riders)
-    ? outgoingSeasonRow.riders[0]
-    : outgoingSeasonRow.riders;
+ 
 
   // Determine free-transfer eligibility — genuinely confirmed injury,
   // or failed SMX qualification. No admin discretion needed for the

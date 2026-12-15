@@ -211,46 +211,33 @@ export default async function AdminPage() {
   let confirmedRiderCount = 0;
   let submittedPickCount = 0;
   let hasResults = false;
-  let scoredPlayerCount = 0;
 
   if (currentEvent) {
-    const [
-      entryListResponse,
-      picksResponse,
-      resultsResponse,
-      scoresResponse,
-    ] = await Promise.all([
-      supabase
-        .from("event_entries")
-        .select("rider_id", {
-          count: "exact",
-          head: true,
-        })
-        .eq("event_id", currentEvent.id)
-        .eq("confirmed", true),
+    const [entryListResponse, picksResponse, resultsResponse] =
+      await Promise.all([
+        supabase
+          .from("event_entries")
+          .select("rider_id", {
+            count: "exact",
+            head: true,
+          })
+          .eq("event_id", currentEvent.id)
+          .eq("confirmed", true),
 
-      supabase
-        .from("picks")
-        .select("user_id", {
-          count: "exact",
-          head: true,
-        })
-        .eq("event_id", currentEvent.id),
+        supabase
+          .from("picks")
+          .select("user_id", {
+            count: "exact",
+            head: true,
+          })
+          .eq("event_id", currentEvent.id),
 
-      supabase
-        .from("results")
-        .select("event_id")
-        .eq("event_id", currentEvent.id)
-        .maybeSingle(),
-
-      supabase
-        .from("scores")
-        .select("user_id", {
-          count: "exact",
-          head: true,
-        })
-        .eq("event_id", currentEvent.id),
-    ]);
+        supabase
+          .from("results")
+          .select("event_id")
+          .eq("event_id", currentEvent.id)
+          .maybeSingle(),
+      ]);
 
     if (entryListResponse.error) {
       throw new Error(entryListResponse.error.message);
@@ -264,14 +251,9 @@ export default async function AdminPage() {
       throw new Error(resultsResponse.error.message);
     }
 
-    if (scoresResponse.error) {
-      throw new Error(scoresResponse.error.message);
-    }
-
     confirmedRiderCount = entryListResponse.count ?? 0;
     submittedPickCount = picksResponse.count ?? 0;
     hasResults = Boolean(resultsResponse.data);
-    scoredPlayerCount = scoresResponse.count ?? 0;
   }
 
   // MX Gatepicks Pro — how many active 450 riders still have no Pro

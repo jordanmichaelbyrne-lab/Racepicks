@@ -14,12 +14,6 @@ type PlayerProfile = {
   avatar_url: string | null;
 };
 
-type LeaderboardRow = {
-  user_id: string;
-  total_points: number;
-  rounds_scored: number;
-  best_round: number;
-};
 
 type EventDetails = {
   round_number: number;
