@@ -83,7 +83,6 @@ export default function Navbar() {
     { href: "/leaderboard", label: "Leaderboard" },
     { href: "/results", label: "Race Results" },
     { href: "/banter", label: "Banter" },
-    { href: "/news", label: "News" },
     { href: "/pro", label: "Pro" },
   ];
 
