@@ -1,6 +1,6 @@
 // MX Gatepicks Pro — automated emails (shared logic).
 //
-// Three emails, each run by its own hourly cron route:
+// Three emails, each run by its own once-a-day cron route:
 //   1. Transfers-close reminder — Pro team owners, the day picks close (daytime)
 //   2. Build-your-team nudge     — players with NO Pro team, early in the week,
 //                                  first few rounds of the season only
@@ -10,7 +10,7 @@
 // Safety rules built in:
 //   - Each email is sent ONCE per round (checked against scheduled_email_log,
 //     and a "started" row is written BEFORE any email goes out).
-//   - Hourly runs that find nothing to do write nothing to the log, so the
+//   - Daily runs that find nothing to do write nothing to the log, so the
 //     Scheduled Emails page is not flooded with "skipped" rows.
 //   - A logged-in ADMIN visiting a cron URL in the browser never emails
 //     players. It sends ONE "[TEST]" email to the admin only, ignores the
@@ -49,10 +49,12 @@ const SALARY_CAP = 31.0;
 const FACTORY_TOKEN_LIMIT = 3;
 const CHALLENGER_TOKEN_LIMIT = 5;
 
-// Lock reminder is sent in the first hourly run that is within this many
-// hours of picks closing AND inside the daytime sending hours below. This
-// keeps it well away from the existing "picks close in 6 hours" email.
-const LOCK_REMINDER_HOURS_BEFORE_CLOSE = 20;
+// Each cron runs ONCE A DAY (Vercel Hobby plan limit), so each window below
+// is 24 hours wide — exactly one daily run lands inside it for any close time.
+// The lock reminder goes out on the morning of close day (cron 08:00 Brisbane),
+// well away from the existing "picks close in 6 hours" email.
+const LOCK_REMINDER_MIN_HOURS_BEFORE_CLOSE = 3;
+const LOCK_REMINDER_MAX_HOURS_BEFORE_CLOSE = 27;
 const LOCK_REMINDER_FIRST_HOUR = 7; // Brisbane, inclusive
 const LOCK_REMINDER_LAST_HOUR = 21; // Brisbane, inclusive
 
@@ -61,6 +63,7 @@ const NUDGE_MAX_COMPLETED_ROUNDS = 3;
 
 // Results wait this long after the LAST score calculation, so an admin
 // correction/recalculation right after publishing doesn't email wrong numbers.
+// (The results cron runs once a day at 19:00 Brisbane.)
 const RESULTS_SETTLE_MINUTES = 60;
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -459,7 +462,10 @@ export async function runProLockReminder(
     const hoursToClose =
       (new Date(event.picks_close_at).getTime() - Date.now()) / 3_600_000;
 
-    if (hoursToClose <= 0 || hoursToClose > LOCK_REMINDER_HOURS_BEFORE_CLOSE) {
+    if (
+      hoursToClose < LOCK_REMINDER_MIN_HOURS_BEFORE_CLOSE ||
+      hoursToClose > LOCK_REMINDER_MAX_HOURS_BEFORE_CLOSE
+    ) {
       return { message: "Not inside the reminder window — skipping." };
     }
 
@@ -934,7 +940,7 @@ export async function runProResults(
   const teams = await loadTeams(supabase);
   if (teams.length === 0 && !test) return { message: "No Pro teams yet." };
 
-  // Cheap exit for the common hourly case: nothing recent and unsent.
+  // Cheap exit for the common case: nothing recent and unsent.
   let event: EventRow | null = null;
   let scores: ScoreRow[] = [];
 
@@ -957,7 +963,7 @@ export async function runProResults(
         );
 
         if (Date.now() - latestCalc < RESULTS_SETTLE_MINUTES * 60_000) {
-          continue; // still settling — try again next hour
+          continue; // still settling — try again on the next daily run
         }
       }
 
