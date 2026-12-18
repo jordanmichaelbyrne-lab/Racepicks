@@ -188,7 +188,7 @@ export default function TeamBuilder({
             type="text"
             value={teamName}
             onChange={(e) => setTeamName(e.target.value)}
-            placeholder="e.g. Byrne Racing"
+            placeholder="e.g. Team Nami"
             className="mt-2 w-full rounded-xl border border-neutral-700 bg-black px-4 py-3 outline-none focus:border-orange-500"
           />
         </div>
