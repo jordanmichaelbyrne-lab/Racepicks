@@ -124,7 +124,7 @@ export default async function TransferPage({
 
   const { data: outgoingSeasonRow } = await supabase
     .from("pro_rider_seasons")
-    .select("current_salary, injury_transfer_eligible, smx_active")
+    .select("current_salary, injury_transfer_eligible, smx_active, riders(pro_eligible)")
     .eq("rider_id", riderId)
     .eq("season", SEASON)
     .maybeSingle();
@@ -133,19 +133,27 @@ export default async function TransferPage({
 
   const isPreseason = window.isPreseason;
 
+  const outgoingSeasonRiderInfo = Array.isArray(outgoingSeasonRow?.riders)
+    ? outgoingSeasonRow?.riders[0]
+    : outgoingSeasonRow?.riders;
+  const outgoingNotRacing = outgoingSeasonRiderInfo?.pro_eligible === false;
+
   const isFreeTransfer =
     isPreseason ||
+    outgoingNotRacing ||
     Boolean(
       outgoingSeasonRow?.injury_transfer_eligible ||
         (mxConcluded && outgoingSeasonRow?.smx_active === false)
     );
   const freeTransferReason = isPreseason
     ? null
-    : outgoingSeasonRow?.injury_transfer_eligible
-      ? "injury"
-      : mxConcluded && outgoingSeasonRow?.smx_active === false
-        ? "smx_non_qualification"
-        : null;
+    : outgoingNotRacing
+      ? "not_racing"
+      : outgoingSeasonRow?.injury_transfer_eligible
+        ? "injury"
+        : mxConcluded && outgoingSeasonRow?.smx_active === false
+          ? "smx_non_qualification"
+          : null;
 
   const { data: pastTransfers } = await supabase
     .from("pro_transfers")

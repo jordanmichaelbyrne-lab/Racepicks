@@ -74,7 +74,7 @@ export default function TransferPicker({
   const tokenSummary = isPreseason
     ? "no tokens (pre-season free change)"
     : isFreeTransfer
-    ? `a FREE transfer (${freeTransferReason === "injury" ? "confirmed injury" : "missed SMX qualification"}) — no season token used`
+    ? `a FREE transfer (${freeTransferReason === "injury" ? "confirmed injury" : freeTransferReason === "not_racing" ? "not racing in 2027" : "missed SMX qualification"}) — no season token used`
     : switchStructure
       ? "1 Factory token AND 1 Challenger token (structure change)"
       : `1 ${outgoingRider.classification === "factory" ? "Factory" : "Challenger"} token`;
@@ -130,7 +130,9 @@ export default function TransferPicker({
           <p className="mt-1 text-sm text-green-300/80">
             {freeTransferReason === "injury"
               ? "This rider has a confirmed injury — this swap won't use one of your season tokens."
-              : "This rider didn't qualify for SMX Playoffs — this swap won't use one of your season tokens."}
+              : freeTransferReason === "not_racing"
+                ? "This rider isn't racing the 2027 season — this swap won't use one of your season tokens."
+                : "This rider didn't qualify for SMX Playoffs — this swap won't use one of your season tokens."}
           </p>
         </div>
       ) : (

@@ -83,7 +83,7 @@ export async function executeTransfer(
   // price (profit-sharing rule) and for detecting free-transfer eligibility.
   const { data: outgoingSeasonRow, error: outgoingSeasonError } = await supabase
     .from("pro_rider_seasons")
-    .select("current_salary, injury_status, injury_transfer_eligible, smx_active")
+    .select("current_salary, injury_status, injury_transfer_eligible, smx_active, riders(pro_eligible)")
     .eq("rider_id", outRiderId)
     .eq("season", season)
     .maybeSingle();
@@ -98,12 +98,22 @@ export async function executeTransfer(
   // or failed SMX qualification. No admin discretion needed for the
   // SMX case; it's a straight read of smx_active.
   let isFreeTransfer = false;
-  let freeTransferReason: "injury" | "smx_non_qualification" | null = null;
+  let freeTransferReason: "injury" | "smx_non_qualification" | "not_racing" | null = null;
+
+  // A rider removed from the Pro pool (pro_eligible = false) isn't racing
+  // this season — swapping him out is always free.
+  const outgoingRiderInfo = Array.isArray(outgoingSeasonRow.riders)
+    ? outgoingSeasonRow.riders[0]
+    : outgoingSeasonRow.riders;
+  const outgoingNotRacing = outgoingRiderInfo?.pro_eligible === false;
 
   if (isPreseason) {
     // Pre-season edit: always free, no reason code (it isn't an injury
     // or SMX swap).
     isFreeTransfer = true;
+  } else if (outgoingNotRacing) {
+    isFreeTransfer = true;
+    freeTransferReason = "not_racing";
   } else if (outgoingSeasonRow.injury_transfer_eligible) {
     isFreeTransfer = true;
     freeTransferReason = "injury";
@@ -263,7 +273,9 @@ export async function executeTransfer(
         : isFreeTransfer
           ? freeTransferReason === "injury"
             ? "free_injury_transfer"
-            : "free_smx_non_qualification_transfer"
+            : freeTransferReason === "smx_non_qualification"
+              ? "free_smx_non_qualification_transfer"
+              : "transfer"
           : "transfer",
     })
     .eq("id", outgoingRow.id)
@@ -302,7 +314,9 @@ export async function executeTransfer(
     factory_tokens_used: isFreeTransfer ? 0 : factoryTokensNeeded,
     challenger_tokens_used: isFreeTransfer ? 0 : challengerTokensNeeded,
     is_free_transfer: isFreeTransfer,
-    free_transfer_reason: freeTransferReason,
+    // 'not_racing' is logged without a reason code so it can't trip any
+    // existing check constraint on this column.
+    free_transfer_reason: freeTransferReason === "not_racing" ? null : freeTransferReason,
     sold_price: soldPrice,
     purchase_price: incomingSeasonRow.current_salary,
     transferred_by: user.id,

@@ -58,7 +58,7 @@ export default async function ProTeamPage() {
   if (existingTeam) {
     const { data: rosterRows } = await supabase
       .from("pro_team_riders")
-      .select("rider_id, classification_at_time, purchase_price, riders(full_name, race_number)")
+      .select("rider_id, classification_at_time, purchase_price, riders(full_name, race_number, pro_eligible)")
       .eq("team_id", existingTeam.id)
       .is("removed_at", null);
 
@@ -68,6 +68,7 @@ export default async function ProTeamPage() {
         riderId: row.rider_id,
         name: rider?.full_name ?? "Unknown rider",
         raceNumber: rider?.race_number ?? null,
+        notRacing: rider?.pro_eligible === false,
         classification: row.classification_at_time,
         purchasePrice: row.purchase_price,
       };
@@ -153,6 +154,11 @@ export default async function ProTeamPage() {
       } else if (mxConcluded && row.smx_active === false) {
         freeTransferByRiderId.set(row.rider_id, "smx_non_qualification");
       }
+    }
+
+    // Riders removed from the Pro pool aren't racing — always free to swap.
+    for (const r of roster) {
+      if (r.notRacing) freeTransferByRiderId.set(r.riderId, "not_racing");
     }
 
     // League position — from the same rank history used by the chart,
@@ -396,7 +402,9 @@ export default async function ProTeamPage() {
                           🎁 Free Transfer Available —{" "}
                           {freeTransferReason === "injury"
                             ? "confirmed injury"
-                            : "didn't qualify for SMX Playoffs"}
+                            : freeTransferReason === "not_racing"
+                              ? "not racing in 2027"
+                              : "didn't qualify for SMX Playoffs"}
                         </p>
                       </div>
                     )}
