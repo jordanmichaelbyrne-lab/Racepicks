@@ -5,6 +5,7 @@ import "./globals.css";
 import MobileBottomNav from "./components/MobileBottomNav";
 import CapacitorStatusBar from "./components/CapacitorStatusBar";
 import PullToRefresh from "./components/PullToRefresh";
+import SwipeBack from "./components/SwipeBack";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -69,6 +70,7 @@ export default function RootLayout({
         <CapacitorStatusBar />
 
         <PullToRefresh />
+        <SwipeBack />
 
         {children}
 
