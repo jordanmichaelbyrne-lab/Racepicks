@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/app/lib/supabase/server";
 import Navbar from "@/app/components/Navbar";
+import PendingSpinner from "@/app/components/PendingSpinner";
 
 const SEASON = 2027;
 
@@ -183,6 +184,7 @@ export default async function ProLeaderboardPage() {
                       className="truncate font-black transition hover:text-orange-400"
                     >
                       {team.teamName}
+                      <PendingSpinner />
                     </Link>
                     {team.isYou && (
                       <span className="rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-black uppercase text-black">

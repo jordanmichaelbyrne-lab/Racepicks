@@ -65,6 +65,15 @@ export default function PullToRefresh() {
     (path) => pathname === path || pathname.startsWith(path + "/")
   );
 
+  // iOS only applies the :active (pressed) style once the page has a
+  // touch listener. A no-op one on the document switches that on for
+  // every button and link in the app, so the press animations work.
+  useEffect(() => {
+    const noop = () => {};
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
+
   useEffect(() => {
     if (disabled || !isNativeApp()) return;
 

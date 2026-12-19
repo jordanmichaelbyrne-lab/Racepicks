@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/app/lib/supabase/server";
 import { createAdminClient } from "@/app/lib/supabase/admin";
 import Navbar from "@/app/components/Navbar";
+import PendingSpinner from "@/app/components/PendingSpinner";
 import SeasonProgression from "@/app/pro/team/SeasonProgression";
 import { getTeamRankHistory } from "@/app/pro/lib/leagueRankHistory";
 
@@ -194,6 +195,7 @@ export default async function ProTeamProfilePage({
         className="inline-block text-sm font-bold text-neutral-400 transition hover:text-orange-500"
       >
         ← Back to Pro Leaderboard
+        <PendingSpinner />
       </Link>
 
       <section className="mt-6 overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900">
