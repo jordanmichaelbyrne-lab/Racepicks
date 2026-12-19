@@ -53,16 +53,35 @@ export default async function ProLeaderboardPage() {
     );
   }
 
-  const teamIds = teams.map((t) => t.id);
+  // Page through ALL of this season's team scores — a single query is
+  // capped at 1000 rows, which would cut off the leaderboard mid-season.
+  const scoreRows: TeamScoreRow[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data: scoreChunk, error: scoresError } = await supabase
+      .from("pro_team_round_scores")
+      .select("team_id, total_points")
+      .eq("season", SEASON)
+      .order("id", { ascending: true })
+      .range(from, from + 999);
 
-  const { data: scoreRows, error: scoresError } = await supabase
-    .from("pro_team_round_scores")
-    .select("team_id, total_points")
-    .in("team_id", teamIds);
+    if (scoresError) {
+      throw new Error(scoresError.message);
+    }
 
-  if (scoresError) {
-    throw new Error(scoresError.message);
+    scoreRows.push(...((scoreChunk ?? []) as TeamScoreRow[]));
+
+    if (!scoreChunk || scoreChunk.length < 1000) break;
   }
+
+  // Teams (and their manufacturer) are only revealed once round 1 locks.
+  const { data: lockedCheck } = await supabase
+    .from("events")
+    .select("id")
+    .eq("season", SEASON)
+    .lte("picks_close_at", new Date().toISOString())
+    .limit(1);
+
+  const teamsRevealed = (lockedCheck ?? []).length > 0;
 
   const totalByTeamId = new Map<string, number>();
   const roundsByTeamId = new Map<string, number>();
@@ -159,7 +178,12 @@ export default async function ProLeaderboardPage() {
                 <div className="font-black text-neutral-400">{index + 1}</div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate font-black">{team.teamName}</p>
+                    <Link
+                      href={`/pro/leaderboard/${team.teamId}`}
+                      className="truncate font-black transition hover:text-orange-400"
+                    >
+                      {team.teamName}
+                    </Link>
                     {team.isYou && (
                       <span className="rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-black uppercase text-black">
                         You
@@ -169,7 +193,7 @@ export default async function ProLeaderboardPage() {
                   <p className="truncate text-xs text-neutral-500">{team.managerName}</p>
                 </div>
                 <div className="hidden text-sm text-neutral-400 md:block">
-                  {team.manufacturer ?? "—"}
+                  {teamsRevealed ? (team.manufacturer ?? "—") : "—"}
                 </div>
                 <div className="hidden text-right text-sm text-neutral-500 md:block">
                   {team.roundsScored}
