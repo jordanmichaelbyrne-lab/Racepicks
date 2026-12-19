@@ -33,6 +33,10 @@ export async function executeTransfer(
   // actually stops it, regardless of what the client sends.
   const window = await getCurrentTransferWindow();
 
+  // Pre-season free-edit period: swaps cost no tokens and can be made
+  // as often as you like, until the Monday of the first race week.
+  const isPreseason = window.isPreseason;
+
   if (!window.isOpen) {
     const reopenText = window.windowStart
       ? ` Transfers reopen Monday.`
@@ -46,7 +50,7 @@ export async function executeTransfer(
   // Confirm ownership.
   const { data: team, error: teamError } = await supabase
     .from("pro_teams")
-    .select("id, user_id, manufacturer")
+    .select("id, user_id, manufacturer, season")
     .eq("id", teamId)
     .single();
 
@@ -56,6 +60,10 @@ export async function executeTransfer(
 
   if (team.user_id !== user.id) {
     return { success: false, error: "This isn't your team." };
+  }
+
+  if (isPreseason && window.eventSeason != null && team.season !== window.eventSeason) {
+    return { success: false, error: "This team isn't in the upcoming season." };
   }
 
   // Confirm the outgoing rider is genuinely on the active roster.
@@ -92,7 +100,11 @@ export async function executeTransfer(
   let isFreeTransfer = false;
   let freeTransferReason: "injury" | "smx_non_qualification" | null = null;
 
-  if (outgoingSeasonRow.injury_transfer_eligible) {
+  if (isPreseason) {
+    // Pre-season edit: always free, no reason code (it isn't an injury
+    // or SMX swap).
+    isFreeTransfer = true;
+  } else if (outgoingSeasonRow.injury_transfer_eligible) {
     isFreeTransfer = true;
     freeTransferReason = "injury";
   } else if (outgoingSeasonRow.smx_active === false) {
@@ -106,8 +118,11 @@ export async function executeTransfer(
   // Profit-sharing rule: 50% of any gain, 100% of any loss.
   const marketValue = outgoingSeasonRow.current_salary ?? outgoingRow.purchase_price;
   const purchasePrice = outgoingRow.purchase_price;
-  const soldPrice =
-    marketValue > purchasePrice
+  // Pre-season edits refund the purchase price exactly, so playing
+  // around never makes or loses value.
+  const soldPrice = isPreseason
+    ? purchasePrice
+    : marketValue > purchasePrice
       ? purchasePrice + (marketValue - purchasePrice) * 0.5
       : marketValue;
 
@@ -192,12 +207,32 @@ export async function executeTransfer(
   // rider, must stay within $31.0M.
   const { data: restOfRoster } = await supabase
     .from("pro_team_riders")
-    .select("rider_id")
+    .select("rider_id, classification_at_time")
     .eq("team_id", teamId)
     .is("removed_at", null)
     .neq("rider_id", outRiderId);
 
   const restRiderIds = (restOfRoster ?? []).map((r) => r.rider_id);
+
+  // Pre-season: no tokens, so structure is enforced directly — every
+  // team must stay at 2-3 Factory and 2-3 Challenger.
+  if (isPreseason) {
+    const restFactory = (restOfRoster ?? []).filter(
+      (r) => r.classification_at_time === "factory"
+    ).length;
+    const restChallenger = (restOfRoster ?? []).filter(
+      (r) => r.classification_at_time === "challenger"
+    ).length;
+    const newFactory = restFactory + (incomingClassification === "factory" ? 1 : 0);
+    const newChallenger = restChallenger + (incomingClassification === "challenger" ? 1 : 0);
+
+    if (newFactory < 2 || newFactory > 3 || newChallenger < 2 || newChallenger > 3) {
+      return {
+        success: false,
+        error: "Your team needs 2–3 Factory and 2–3 Challenger riders. Pick a rider that keeps that balance.",
+      };
+    }
+  }
 
   const { data: restSalaries } = await supabase
     .from("pro_rider_seasons")
@@ -223,11 +258,13 @@ export async function executeTransfer(
     .update({
       removed_at: now,
       sold_price: soldPrice,
-      removal_reason: isFreeTransfer
-        ? freeTransferReason === "injury"
-          ? "free_injury_transfer"
-          : "free_smx_non_qualification_transfer"
-        : "transfer",
+      removal_reason: isPreseason
+        ? "transfer"
+        : isFreeTransfer
+          ? freeTransferReason === "injury"
+            ? "free_injury_transfer"
+            : "free_smx_non_qualification_transfer"
+          : "transfer",
     })
     .eq("id", outgoingRow.id);
 

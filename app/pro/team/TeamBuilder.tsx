@@ -38,7 +38,9 @@ export default function TeamBuilder({
   manufacturersByTier,
   bonusTable,
   challengerBonusTable,
+  freeEditUntil,
 }: {
+  freeEditUntil?: string | null;
   riders: Rider[];
   season: number;
   manufacturers: string[];
@@ -452,7 +454,11 @@ export default function TeamBuilder({
       {showConfirm && (
         <ConfirmModal
           title="Lock In Your Team?"
-          warning="Once saved, your 5 riders and manufacturer pick are locked for the season. You can't edit this team directly — only future transfers can change your riders."
+          warning={
+            freeEditUntil
+              ? `You can change your riders as often as you like until ${new Intl.DateTimeFormat("en-AU", { weekday: "long", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Australia/Brisbane" }).format(new Date(freeEditUntil))} — no tokens used. Your manufacturer pick is locked once saved. After that, normal token transfers apply.`
+              : "Once saved, your 5 riders and manufacturer pick are locked for the season. You can't edit this team directly — only future transfers can change your riders."
+          }
           confirmLabel="Yes, Save My Team"
           isPending={isPending}
           onCancel={() => setShowConfirm(false)}

@@ -21,6 +21,7 @@ export default function TransferPicker({
   restOfRosterValue,
   tokensRemaining,
   isFreeTransfer,
+  isPreseason,
   freeTransferReason,
   eligibleRiders,
 }: {
@@ -30,6 +31,7 @@ export default function TransferPicker({
   restOfRosterValue: number;
   tokensRemaining: { factory: number; challenger: number };
   isFreeTransfer: boolean;
+  isPreseason: boolean;
   freeTransferReason: string | null;
   eligibleRiders: Rider[];
 }) {
@@ -69,7 +71,9 @@ export default function TransferPicker({
     (tokensNeeded.factory > tokensRemaining.factory ||
       tokensNeeded.challenger > tokensRemaining.challenger);
 
-  const tokenSummary = isFreeTransfer
+  const tokenSummary = isPreseason
+    ? "no tokens (pre-season free change)"
+    : isFreeTransfer
     ? `a FREE transfer (${freeTransferReason === "injury" ? "confirmed injury" : "missed SMX qualification"}) — no season token used`
     : switchStructure
       ? "1 Factory token AND 1 Challenger token (structure change)"
@@ -120,7 +124,7 @@ export default function TransferPicker({
         </p>
       </div>
 
-      {isFreeTransfer ? (
+      {isFreeTransfer && !isPreseason ? (
         <div className="mt-4 rounded-2xl border border-green-500/40 bg-green-500/10 p-4">
           <p className="font-black text-green-400">🎁 Free Transfer Available</p>
           <p className="mt-1 text-sm text-green-300/80">
@@ -142,8 +146,9 @@ export default function TransferPicker({
             className="h-5 w-5 accent-orange-500"
           />
           <label htmlFor="switch-structure" className="text-sm font-bold">
-            Also switch structure (replace with the opposite classification —
-            uses 1 Factory + 1 Challenger token instead of 1)
+            {isPreseason
+              ? "Also switch structure (replace with the opposite classification — your team must stay at 2–3 Factory and 2–3 Challenger)"
+              : "Also switch structure (replace with the opposite classification — uses 1 Factory + 1 Challenger token instead of 1)"}
           </label>
         </div>
       )}
@@ -257,7 +262,11 @@ export default function TransferPicker({
       {showConfirm && selectedRider && (
         <ConfirmModal
           title="Confirm This Transfer?"
-          warning={`This will permanently use ${tokenSummary}. This action cannot be undone.`}
+          warning={
+            isPreseason
+              ? "This is a free pre-season change — no tokens used. You can keep changing your team until normal transfers start."
+              : `This will permanently use ${tokenSummary}. This action cannot be undone.`
+          }
           confirmLabel="Yes, Make This Transfer"
           isPending={isPending}
           onCancel={() => setShowConfirm(false)}

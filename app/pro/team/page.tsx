@@ -45,6 +45,8 @@ export default async function ProTeamPage() {
     redirect("/pro");
   }
 
+  const preseasonWindow = await getCurrentTransferWindow();
+
   const { data: existingTeam } = await supabase
     .from("pro_teams")
     .select("id, team_name, manufacturer, created_at")
@@ -262,7 +264,14 @@ export default async function ProTeamPage() {
                 : "border-neutral-800 bg-neutral-950"
             }`}
           >
-            {transferWindow.isOpen ? (
+            {transferWindow.isPreseason ? (
+              <p className="text-sm font-black text-green-400">
+                🛠 Pre-season — change your team as often as you like, no tokens used.
+                {transferWindow.windowStart
+                  ? ` Normal transfers start ${formatWindowDate(transferWindow.windowStart)}.`
+                  : ""}
+              </p>
+            ) : transferWindow.isOpen ? (
               <p className="text-sm font-black text-green-400">
                 ✓ Transfers are open — closes {transferWindow.windowEnd ? formatWindowDate(transferWindow.windowEnd) : "soon"}
               </p>
@@ -519,6 +528,11 @@ export default async function ProTeamPage() {
         ) : (
           <div className="mt-8">
             <TeamBuilder
+              freeEditUntil={
+                preseasonWindow.isPreseason && preseasonWindow.windowStart
+                  ? preseasonWindow.windowStart.toISOString()
+                  : null
+              }
               riders={riders}
               season={SEASON}
               manufacturers={manufacturers}

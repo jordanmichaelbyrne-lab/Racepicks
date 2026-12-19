@@ -129,15 +129,21 @@ export default async function TransferPage({
 
   const mxConcluded = await hasMxSeasonConcluded(SEASON);
 
-  const isFreeTransfer = Boolean(
-    outgoingSeasonRow?.injury_transfer_eligible ||
-      (mxConcluded && outgoingSeasonRow?.smx_active === false)
-  );
-  const freeTransferReason = outgoingSeasonRow?.injury_transfer_eligible
-    ? "injury"
-    : mxConcluded && outgoingSeasonRow?.smx_active === false
-      ? "smx_non_qualification"
-      : null;
+  const isPreseason = window.isPreseason;
+
+  const isFreeTransfer =
+    isPreseason ||
+    Boolean(
+      outgoingSeasonRow?.injury_transfer_eligible ||
+        (mxConcluded && outgoingSeasonRow?.smx_active === false)
+    );
+  const freeTransferReason = isPreseason
+    ? null
+    : outgoingSeasonRow?.injury_transfer_eligible
+      ? "injury"
+      : mxConcluded && outgoingSeasonRow?.smx_active === false
+        ? "smx_non_qualification"
+        : null;
 
   const { data: pastTransfers } = await supabase
     .from("pro_transfers")
@@ -244,7 +250,17 @@ export default async function TransferPage({
           </h1>
         </header>
 
-        <div className="mt-6 grid grid-cols-2 gap-4">
+        {isPreseason && window.windowStart && (
+          <div className="mt-6 rounded-2xl border border-green-500/40 bg-green-500/10 p-4">
+            <p className="font-black text-green-400">🛠 Pre-season: free changes</p>
+            <p className="mt-1 text-sm text-green-300/80">
+              Change your team as often as you like — no tokens used. Normal
+              transfer rules start {formatWindowDate(window.windowStart)}.
+            </p>
+          </div>
+        )}
+
+        <div className={`mt-6 grid grid-cols-2 gap-4 ${isPreseason ? "hidden" : ""}`}>
           <div className="rounded-2xl border border-neutral-800 bg-neutral-950 p-4 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-neutral-500">
               Factory Tokens
@@ -276,6 +292,7 @@ export default async function TransferPage({
             restOfRosterValue={restOfRosterValue}
             tokensRemaining={tokensRemaining}
             isFreeTransfer={isFreeTransfer}
+            isPreseason={isPreseason}
             freeTransferReason={freeTransferReason}
             eligibleRiders={eligibleRiders}
           />

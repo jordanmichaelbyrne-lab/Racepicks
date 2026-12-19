@@ -71,3 +71,33 @@ body {
 .racepicks-loading-bar {
   animation: racepicks-loading-progress 1.1s ease-in-out infinite;
 }
+/* Press feedback on all buttons and button-style links */
+button,
+a[class*="rounded-full"],
+a[class*="rounded-2xl"] {
+  transition: transform 90ms ease-out, filter 90ms ease-out, background-color 150ms, border-color 150ms, color 150ms, opacity 150ms;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* removes the small tap delay on phones */
+}
+
+button:not(:disabled):active,
+a[class*="rounded-full"]:active {
+  transform: scale(0.96);
+  filter: brightness(0.88);
+}
+
+/* Disabled buttons never animate */
+button:disabled {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a[class*="rounded-full"] {
+    transition: none;
+  }
+  button:not(:disabled):active,
+  a[class*="rounded-full"]:active {
+    transform: none;
+  }
+}
