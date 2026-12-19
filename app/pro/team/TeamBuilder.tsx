@@ -139,7 +139,7 @@ export default function TeamBuilder({
   }
 
   return (
-    <div>
+    <div data-no-pull>
       <div className="sticky top-4 z-20 mb-6 rounded-2xl border border-orange-500 bg-black/95 p-5 shadow-lg backdrop-blur">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div>

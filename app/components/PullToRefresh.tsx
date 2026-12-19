@@ -12,7 +12,8 @@ import { usePathname } from "next/navigation";
  *   touches on inputs or inside an already-scrolled container, so it
  *   never fights normal scrolling.
  * - Switched off on screens where a reload could lose unsaved work
- *   (picks, Pro team builder, admin forms, login / signup).
+ *   (picks, admin forms, login / signup). The Pro team builder opts out
+ *   itself with data-no-pull, so the Pro team page can still refresh.
  * - Does a full page reload, so server data AND client-loaded data
  *   (banter, unread counts) are all fresh.
  */
@@ -23,7 +24,6 @@ const MAX_PULL = 90;
 const DISABLED_PATHS = [
   "/admin",
   "/picks",
-  "/pro/team",
   "/login",
   "/signup",
   "/forgot-password",
