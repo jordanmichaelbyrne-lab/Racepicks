@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import { createClient } from "@/app/lib/supabase/server";
 import Navbar from "@/app/components/Navbar";
+import PendingSpinner from "@/app/components/PendingSpinner";
 import TransferPicker from "./TransferPicker";
 import { getCurrentTransferWindow } from "@/app/pro/lib/transferWindow";
 import { hasMxSeasonConcluded } from "@/app/pro/lib/seasonStage";
@@ -74,6 +75,7 @@ export default async function TransferPage({
             className="text-sm font-semibold text-neutral-400 transition hover:text-orange-500"
           >
             ← Back to your team
+            <PendingSpinner />
           </Link>
 
           <div className="mt-6 rounded-3xl border border-orange-500/30 bg-orange-500/10 p-10 text-center">
@@ -239,6 +241,7 @@ export default async function TransferPage({
           className="text-sm font-semibold text-neutral-400 transition hover:text-orange-500"
         >
           ← Back to your team
+            <PendingSpinner />
         </Link>
 
         <header className="mt-6">

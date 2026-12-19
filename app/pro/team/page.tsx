@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/app/lib/supabase/server";
 import Navbar from "@/app/components/Navbar";
+import PendingSpinner from "@/app/components/PendingSpinner";
 import TeamBuilder from "./TeamBuilder";
 import SeasonProgression from "./SeasonProgression";
 import RiderTrendSparkline from "./RiderTrendSparkline";
@@ -384,6 +385,7 @@ export default async function ProTeamPage() {
                           className="rounded-full border border-orange-500 px-4 py-2 text-xs font-black text-orange-500 transition hover:bg-orange-500 hover:text-black"
                         >
                           Transfer
+                          <PendingSpinner />
                         </Link>
                       </div>
                     </div>

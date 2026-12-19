@@ -101,3 +101,6 @@ button:disabled {
     transform: none;
   }
 }
+a:active {
+  opacity: 0.65;
+}
