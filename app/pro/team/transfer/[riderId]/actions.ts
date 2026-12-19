@@ -253,7 +253,7 @@ export async function executeTransfer(
   // All validated — execute the swap.
   const now = new Date().toISOString();
 
-  const { error: closeOutError } = await supabase
+  const { data: closedRows, error: closeOutError } = await supabase
     .from("pro_team_riders")
     .update({
       removed_at: now,
@@ -266,10 +266,18 @@ export async function executeTransfer(
             : "free_smx_non_qualification_transfer"
           : "transfer",
     })
-    .eq("id", outgoingRow.id);
+    .eq("id", outgoingRow.id)
+    .select("id");
 
   if (closeOutError) {
     return { success: false, error: closeOutError.message };
+  }
+
+  // A permissions (RLS) block returns no error but updates 0 rows —
+  // stop here rather than adding the new rider on top of the old one.
+  if (!closedRows || closedRows.length === 0) {
+    console.error("Transfer: could not close out outgoing rider", outgoingRow.id);
+    return { success: false, error: "Couldn't update your roster. Nothing was changed — please try again." };
   }
 
   const { error: addNewError } = await supabase.from("pro_team_riders").insert({
