@@ -292,6 +292,16 @@ export default async function ProTeamPage() {
             )}
           </div>
 
+          {transferWindow.isOpen && (
+            <Link
+              href="/pro/team/edit"
+              className="mt-4 flex items-center justify-center rounded-full bg-orange-500 px-7 py-4 text-sm font-black uppercase text-black transition hover:bg-orange-400"
+            >
+              Edit team — change several riders
+              <PendingSpinner />
+            </Link>
+          )}
+
           {/* Season progression chart — cumulative total + league rank per round */}
           <section className="mt-6 rounded-2xl border border-neutral-800 bg-neutral-950 p-6">
             <p className="text-xs font-black uppercase tracking-widest text-neutral-500">
