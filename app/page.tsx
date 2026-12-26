@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Countdown from "./components/Countdown";
+import GetTheApp from "./components/GetTheApp";
 import Navbar from "./components/Navbar";
 import { createClient } from "./lib/supabase/server";
 import { isSeriesFinaleEvent, formatSeriesName } from "./lib/series-finale";
@@ -550,6 +551,8 @@ export default async function Home() {
         </section>
 
         {competitionsSection}
+
+        <GetTheApp />
       </main>
     );
   }
@@ -665,6 +668,8 @@ export default async function Home() {
       </section>
 
       {competitionsSection}
+
+      <GetTheApp />
     </main>
   );
 }
