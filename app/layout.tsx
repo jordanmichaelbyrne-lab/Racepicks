@@ -6,6 +6,7 @@ import MobileBottomNav from "./components/MobileBottomNav";
 import CapacitorStatusBar from "./components/CapacitorStatusBar";
 import PullToRefresh from "./components/PullToRefresh";
 import SwipeBack from "./components/SwipeBack";
+import Footer from "./components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,6 +74,9 @@ export default function RootLayout({
         <SwipeBack />
 
         {children}
+
+        {/* Site-wide footer: social links, store links, report a bug */}
+        <Footer />
 
         {/* Spacer so the fixed mobile nav doesn't cover page content */}
         <div className="h-24 md:hidden" />
